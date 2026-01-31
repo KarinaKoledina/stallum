@@ -1,0 +1,188 @@
+html, body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #111;
+    background: #fff;
+    font-size: 14px;
+}
+
+.page {
+    width: 100%;
+    margin: 24px 0;
+    padding: 0 24px;
+    box-sizing: border-box;
+}
+
+h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    line-height: 1.2;
+}
+
+.meta {
+    margin: 0 0 10px;
+    color: #555;
+    font-size: 13px;
+}
+
+.flash {
+    margin: 0 24px 16px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 13px;
+}
+
+.flash-success {
+    border-color: #9ad2a5;
+    background: #f0fbf3;
+}
+
+.flash-error {
+    border-color: #e9a3a3;
+    background: #fff3f3;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 1px solid #222;
+    background: #fff;
+    color: #111;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1;
+}
+
+.btn:hover {
+    background: #f2f2f2;
+}
+
+.btn-small {
+    padding: 5px 9px;
+    font-size: 12px;
+    border-radius: 10px;
+}
+
+.page-actions {
+    margin: 6px 0 10px;
+}
+
+.btn-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Forms (common) */
+label {
+    display: block;
+    margin: 10px 0 6px;
+    font-weight: 700;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="datetime-local"],
+textarea,
+select {
+    width: 320px;
+    max-width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    box-sizing: border-box;
+    background: #fff;
+    color: #111;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.row {
+    margin-top: 14px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Bottom button bar (common spacing everywhere) */
+.bottom-bar {
+    margin-top: 14px;
+}
+
+/* Tables (common size like your screenshot) */
+table {
+    width: 620px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin-top: 10px;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+th {
+    background: #f7f7f7;
+}
+
+th:nth-child(1), td:nth-child(1) { width: 44px; }
+th:nth-child(2), td:nth-child(2) { width: 56px; }
+th:nth-child(3), td:nth-child(3) { width: 140px; }
+th:nth-child(4), td:nth-child(4) { width: 200px; }
+th:nth-child(5), td:nth-child(5) { width: 180px; }
+
+td:nth-child(5) .btn,
+td:nth-child(5) button.btn {
+    margin-right: 6px;
+}
+
+td:nth-child(5) .btn:last-child,
+td:nth-child(5) button.btn:last-child {
+    margin-right: 0;
+}
+
+td:nth-child(5) form {
+    display: inline;
+}
+
+/* Print rules */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+
+    body {
+        margin: 0;
+        font-size: 12px;
+    }
+
+    .page {
+        padding: 0;
+        margin: 0;
+    }
+
+    table {
+        width: 100%;
+    }
+}
