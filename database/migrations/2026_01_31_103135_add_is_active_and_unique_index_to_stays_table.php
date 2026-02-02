@@ -11,8 +11,9 @@ return new class extends Migration
         Schema::table('stays', function (Blueprint $table) {
             if (!Schema::hasColumn('stays', 'is_active')) {
                 $table->unsignedTinyInteger('is_active')
-                    ->storedAs('CASE WHEN ended_at IS NULL THEN 1 ELSE 0 END')
-                    ->after('ended_at');
+                    ->nullable()
+                    ->storedAs('CASE WHEN end_time IS NULL THEN 1 ELSE NULL END')
+                    ->after('end_time');
             }
         });
 
@@ -32,4 +33,3 @@ return new class extends Migration
         });
     }
 };
-
