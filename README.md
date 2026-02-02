@@ -26,3 +26,10 @@ Der Schwerpunkt liegt auf einer klaren MVC-Struktur, einem einheitlichen UI-Stan
 
 ## Status
 Projekt ist abgeschlossen und bereit zur Abgabe.
+
+Perspektive
+
+Die Anwendung ist modular aufgebaut und kann bei Bedarf gezielt erweitert werden.  
+Mögliche Erweiterungen umfassen zusätzliche Auswertungen, Rollen- und Rechtemodelle, Schnittstellen zu externen Systemen oder weiterführende UI-Anpassungen.
+
+Durch die klare Struktur und die saubere Trennung der Verantwortlichkeiten eignet sich das Projekt sowohl als abgeschlossene Lösung als auch als stabile Grundlage für zukünftige Erweiterungen.
