@@ -7,6 +7,8 @@ use App\Models\Stay;
 use App\Models\HorseNote;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 class HorseController extends Controller
 {
@@ -96,7 +98,7 @@ class HorseController extends Controller
 
     public function destroyNote(Horse $horse, HorseNote $note)
     {
-        if ((int)$note->horse_id !== (int)$horse->id) {
+        if ((int) $note->horse_id !== (int) $horse->id) {
             abort(404);
         }
 
@@ -112,6 +114,34 @@ class HorseController extends Controller
         return view('horses.create');
     }
 
+    private function resetDemoAutoIncrementIfHorsesEmpty(): void
+    {
+        if (Horse::count() !== 0) {
+            return;
+        }
+
+        if (Schema::hasTable('stays')) {
+            DB::table('stays')->delete();
+            try {
+                DB::statement('ALTER TABLE stays AUTO_INCREMENT = 1');
+            } catch (\Throwable $e) {
+            }
+        }
+
+        if (Schema::hasTable('horse_notes')) {
+            DB::table('horse_notes')->delete();
+            try {
+                DB::statement('ALTER TABLE horse_notes AUTO_INCREMENT = 1');
+            } catch (\Throwable $e) {
+            }
+        }
+
+        try {
+            DB::statement('ALTER TABLE horses AUTO_INCREMENT = 1');
+        } catch (\Throwable $e) {
+        }
+    }
+
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -120,9 +150,13 @@ class HorseController extends Controller
             'breed' => ['required', 'string', 'max:255'],
         ]);
 
+        $this->resetDemoAutoIncrementIfHorsesEmpty();
+
         Horse::create($validated);
 
-        return redirect('/');
+        return redirect()
+            ->route('horses.index')
+            ->with('success', 'Pferd gespeichert');
     }
 
     public function edit(Horse $horse)
@@ -140,14 +174,18 @@ class HorseController extends Controller
 
         $horse->update($validated);
 
-        return redirect('/');
+        return redirect()
+            ->route('horses.index')
+            ->with('success', 'Pferd gespeichert');
     }
 
     public function destroy(Horse $horse)
     {
         $horse->delete();
 
-        return redirect('/');
+        return redirect()
+            ->route('horses.index')
+            ->with('success', 'Pferd gelöscht');
     }
 
     public function report(Request $request, Horse $horse)

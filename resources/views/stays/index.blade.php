@@ -3,9 +3,10 @@
 @section('title', 'Aufenthalte')
 
 @section('content')
+<div class="page-stays-index">
     <h1>Aufenthalte</h1>
 
-    <p>
+    <p style="margin: 0 0 18px 0;">
         <a href="{{ route('stays.create') }}" class="btn">Aufenthalt starten</a>
     </p>
 
@@ -74,7 +75,7 @@
         </tbody>
     </table>
 
-    <div class="bottom-bar" style="margin-top: 14px;">
+    <div class="bottom-bar">
         <a href="{{ url('/') }}" class="btn">Zurück zur Startseite</a>
     </div>
 
@@ -104,4 +105,5 @@
         updateLiveDurations();
         setInterval(updateLiveDurations, 60000);
     </script>
+</div>
 @endsection

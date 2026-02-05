@@ -3,6 +3,7 @@
 @section('title', 'Notizen')
 
 @section('content')
+<div class="page-horses-notes">
 <h1>Pferd: {{ $horse->name }} – Notizen</h1>
 
 <p class="meta">
@@ -72,5 +73,6 @@
 
 <div class="bottom-bar">
     <a href="{{ route('horses.index') }}" class="btn">Zurück zu den Pferden</a>
+</div>
 </div>
 @endsection

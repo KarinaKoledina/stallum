@@ -15,7 +15,7 @@
         </div>
     </div>
 
-    <table>
+    <table class="horses-table">
         <thead>
             <tr>
                 <th>Nr.</th>
@@ -32,15 +32,23 @@
                 <td>{{ $loop->iteration }}</td>
                 <td>{{ $horse->id }}</td>
                 <td>{{ $horse->name }}</td>
-                <td>{{ $horse->has_active_stay ? 'Aktiv' : 'Kein aktiver Aufenthalt' }}</td>
                 <td>
-                    <a href="{{ route('horses.notes.edit', $horse) }}" class="btn btn-small">Öffnen</a>
-                    <a href="{{ route('horses.edit', $horse) }}" class="btn btn-small">Bearbeiten</a>
-                    <form action="{{ route('horses.destroy', $horse) }}" method="POST" style="display:inline;">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="btn btn-small" onclick="return confirm('Wirklich löschen?');">Löschen</button>
-                    </form>
+                    @if ($horse->has_active_stay)
+                        <span class="status-active">Aktiv</span>
+                    @else
+                        Kein aktiver Aufenthalt
+                    @endif
+                </td>
+                <td>
+                    <div class="actions">
+                        <a href="{{ route('horses.notes.edit', $horse) }}" class="btn btn-small">Öffnen</a>
+                        <a href="{{ route('horses.edit', $horse) }}" class="btn btn-small">Bearbeiten</a>
+                        <form action="{{ route('horses.destroy', $horse) }}" method="POST">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-small" onclick="return confirm('Wirklich löschen?');">Löschen</button>
+                        </form>
+                    </div>
                 </td>
             </tr>
         @empty
@@ -51,7 +59,7 @@
         </tbody>
     </table>
 
-    <div style="margin-top: 14px;">
+    <div class="bottom-bar">
         <a href="{{ url('/') }}" class="btn">Zurück zur Startseite</a>
     </div>
 </div>
